@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل أطباء غزة | Gaza Doctors Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i class="fas fa-stethoscope"></i><h1 data-i18n="siteName">دليل أطباء غزة</h1></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active" data-i18n="navHome">الرئيسية</a></li>
+                    <li><a href="doctors.html" data-i18n="navDoctors">الأطباء</a></li>
+                    <li><a href="#categories" data-i18n="navSpecialties">التخصصات</a></li>
+                    <li><a href="hospitals.html" data-i18n="navHospitals">المستشفيات</a></li>
+                    <li><a href="dashboard.html" data-i18n="navDashboard">لوحة التحكم</a></li>
+                    <li><button type="button" class="lang-btn" id="langToggle">EN</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2 data-i18n="heroTitle">ابحث عن الطبيب المناسب في غزة</h2>
+            <p data-i18n="heroSub">تواصل مع محترفي الرعاية الصحية في قطاع غزة.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن أطباء، تخصصات، مستشفيات...">
+                <button type="button" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="categories">
+        <div class="container">
+            <h2 class="section-title" data-i18n="specialtiesTitle">التخصصات الطبية</h2>
+            <div class="grid-auto">
+                <div class="card category-card" data-key="cardio"><i class="fas fa-heartbeat"></i><h3 data-i18n="catCardio">أمراض القلب</h3><p data-i18n="catCardioSub"></p></div>
+                <div class="card category-card" data-key="pediatrics"><i class="fas fa-baby"></i><h3 data-i18n="catPed">طب الأطفال</h3><p data-i18n="catPedSub"></p></div>
+                <div class="card category-card" data-key="neurology"><i class="fas fa-brain"></i><h3 data-i18n="catNeuro">طب الأعصاب</h3><p data-i18n="catNeuroSub"></p></div>
+                <div class="card category-card" data-key="orthopedics"><i class="fas fa-bone"></i><h3 data-i18n="catOrtho">طب العظام</h3><p data-i18n="catOrthoSub"></p></div>
+                <div class="card category-card" data-key="dentistry"><i class="fas fa-teeth"></i><h3 data-i18n="catDent">طب الأسنان</h3><p data-i18n="catDentSub"></p></div>
+                <div class="card category-card" data-key="ophthalmology"><i class="fas fa-eye"></i><h3 data-i18n="catEye">طب العيون</h3><p data-i18n="catEyeSub"></p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="doctors">
+        <div class="container">
+            <h2 class="section-title" data-i18n="featuredTitle">الأطباء المميزون</h2>
+            <div class="filter-status" id="filterStatus">
+                <button type="button" class="btn btn-primary" id="resetBtn" data-i18n="showAll">عرض جميع الأطباء</button>
+            </div>
+            <div class="grid-wide" id="featuredGrid">
+                <div class="card doctor-card" data-key="cardio">
+                    <div class="card-img"><img src="https://placehold.co/400x260/2a6b8f/FFFFFF?text=Dr.+Ahmed" alt="Dr. Ahmed"></div>
+                    <div class="card-body">
+                        <h3 class="doc-name" data-ar="د. أحمد محمد" data-en="Dr. Ahmed Mohammed">د. أحمد محمد</h3>
+                        <span class="specialty" data-ar="أخصائي أمراض القلب" data-en="Cardiology Specialist">أخصائي أمراض القلب</span>
+                        <div class="meta-list">
+                            <div><i class="fas fa-hospital"></i> <span data-ar="مستشفى الشفاء" data-en="Al-Shifa Hospital">مستشفى الشفاء</span></div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-ar="غزة" data-en="Gaza">غزة</span></div>
+                        </div>
+                        <a href="doctors.html" class="btn btn-primary" data-i18n="viewFullDir">عرض الدليل الكامل</a>
+                    </div>
+                </div>
+                <div class="card doctor-card" data-key="pediatrics">
+                    <div class="card-img"><img src="https://placehold.co/400x260/2a6b8f/FFFFFF?text=Dr.+Fatima" alt="Dr. Fatima"></div>
+                    <div class="card-body">
+                        <h3 class="doc-name" data-ar="د. فاطمة العلامي" data-en="Dr. Fatima Al-Alami">د. فاطمة العلامي</h3>
+                        <span class="specialty" data-ar="أخصائية أطفال" data-en="Pediatrics Specialist">أخصائية أطفال</span>
+                        <div class="meta-list">
+                            <div><i class="fas fa-hospital"></i> <span data-ar="مستشفى ناصر" data-en="Nasser Hospital">مستشفى ناصر</span></div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-ar="خان يونس" data-en="Khan Younis">خان يونس</span></div>
+                        </div>
+                        <a href="doctors.html" class="btn btn-primary" data-i18n="viewFullDir">عرض الدليل الكامل</a>
+                    </div>
+                </div>
+                <div class="card doctor-card" data-key="neurology">
+                    <div class="card-img"><img src="https://placehold.co/400x260/2a6b8f/FFFFFF?text=Dr.+Youssef" alt="Dr. Youssef"></div>
+                    <div class="card-body">
+                        <h3 class="doc-name" data-ar="د. يوسف حسن" data-en="Dr. Youssef Hassan">د. يوسف حسن</h3>
+                        <span class="specialty" data-ar="أخصائي أعصاب" data-en="Neurology Specialist">أخصائي أعصاب</span>
+                        <div class="meta-list">
+                            <div><i class="fas fa-hospital"></i> <span data-ar="المستشفى الأوروبي" data-en="European Gaza Hospital">المستشفى الأوروبي</span></div>
+                            <div><i class="fas fa-map-marker-alt"></i> <span data-ar="خان يونس" data-en="Khan Younis">خان يونس</span></div>
+                        </div>
+                        <a href="doctors.html" class="btn btn-primary" data-i18n="viewFullDir">عرض الدليل الكامل</a>
+                    </div>
+                </div>
+            </div>
+            <div class="no-results" id="noResults" style="display:none;" data-i18n="noResults">لا توجد نتائج مطابقة لبحثك.</div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footerCopy">© 2026 دليل أطباء غزة. جميع الحقوق محفوظة.</p>
+            <p class="demo-caption" data-i18n="demoNote"></p>
+        </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script>
+        function syncBilingualText(lang) {
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                el.textContent = lang === 'en' ? el.dataset.en : el.dataset.ar;
+            });
+        }
+        window.addEventListener('languageChanged', e => syncBilingualText(e.detail.lang));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.doctor-card');
+            const cats = document.querySelectorAll('.category-card');
+            const status = document.getElementById('filterStatus');
+            const noRes = document.getElementById('noResults');
+            let activeKey = '';
+
+            function filter() {
+                const q = input.value.trim().toLowerCase();
+                let count = 0;
+                cards.forEach(c => {
+                    const matchKey = !activeKey || c.dataset.key === activeKey;
+                    const matchQ = !q || c.textContent.toLowerCase().includes(q);
+                    if (matchKey && matchQ) { c.style.display = 'block'; count++; }
+                    else c.style.display = 'none';
+                });
+                status.classList.toggle('show', Boolean(q || activeKey));
+                noRes.style.display = count === 0 ? 'block' : 'none';
+            }
+
+            input.addEventListener('input', () => { activeKey = ''; cats.forEach(x => x.classList.remove('selected')); filter(); });
+            document.getElementById('searchBtn').addEventListener('click', () => { filter(); document.getElementById('doctors').scrollIntoView({ behavior: 'smooth' }); });
+            cats.forEach(cat => cat.addEventListener('click', () => {
+                activeKey = cat.dataset.key; input.value = '';
+                cats.forEach(x => x.classList.remove('selected')); cat.classList.add('selected');
+                filter(); document.getElementById('doctors').scrollIntoView({ behavior: 'smooth' });
+            }));
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                activeKey = ''; input.value = ''; cats.forEach(x => x.classList.remove('selected')); filter();
+            });
+            syncBilingualText(getCurrentLang());
+        });
+    </script>
+</body>
+</html>

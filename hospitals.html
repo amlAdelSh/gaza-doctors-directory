@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المستشفيات | Hospitals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i class="fas fa-stethoscope"></i><h1 data-i18n="siteName">دليل أطباء غزة</h1></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+                    <li><a href="doctors.html" data-i18n="navDoctors">الأطباء</a></li>
+                    <li><a href="index.html#categories" data-i18n="navSpecialties">التخصصات</a></li>
+                    <li><a href="hospitals.html" class="active" data-i18n="navHospitals">المستشفيات</a></li>
+                    <li><a href="dashboard.html" data-i18n="navDashboard">لوحة التحكم</a></li>
+                    <li><button type="button" class="lang-btn" id="langToggle">EN</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-i18n="hospPageTitle">المستشفيات والمراكز الطبية</h1>
+            <ul class="breadcrumb"><li><a href="index.html" data-i18n="navHome">الرئيسية</a></li><li>/</li><li data-i18n="navHospitals">المستشفيات</li></ul>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="search-bar-card">
+            <input type="text" id="hospSearch" data-i18n-placeholder="hospSearchPlaceholder" placeholder="ابحث باسم المستشفى...">
+            <button type="button" class="filter-tag active" data-type="" data-i18n="allOption">الكل</button>
+            <button type="button" class="filter-tag" data-type="general" data-i18n="hospTypeGeneral">مستشفى عام</button>
+            <button type="button" class="filter-tag" data-type="special" data-i18n="hospTypeSpec">مستشفى تخصصي</button>
+        </div>
+
+        <h2 class="section-title" data-i18n="mapTitle">خريطة المستشفيات في غزة</h2>
+        <div class="map-container" id="mapSection"><div id="hospitals-map"></div></div>
+
+        <div class="emergency-banner">
+            <i class="fas fa-ambulance"></i>
+            <div><h3 data-i18n="emergencyTitle">الطوارئ والإسعاف</h3><p data-i18n="emergencySub">رقم الطوارئ الرسمي: 101</p></div>
+        </div>
+
+        <div class="grid-wide" id="hospitalsGrid">
+            <div class="card hospital-card" data-key="shifa" data-type="general">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Al-Shifa"><span class="badge-type" data-i18n="hospTypeGeneral">مستشفى عام</span></div>
+                <div class="card-body">
+                    <h3 data-ar="مستشفى الشفاء" data-en="Al-Shifa Hospital">مستشفى الشفاء</h3>
+                    <div class="meta-list">
+                        <div><i class="fas fa-map-marker-alt"></i><span data-ar="غزة - شارع عمر المختار" data-en="Gaza - Omar Al-Mukhtar St.">غزة - شارع عمر المختار</span></div>
+                        <div><i class="fas fa-phone"></i><span dir="ltr">08-264-0001</span></div>
+                    </div>
+                    <div class="tags"><span class="tag" data-ar="طوارئ 24/7" data-en="ER 24/7">طوارئ 24/7</span><span class="tag" data-ar="جراحة" data-en="Surgery">جراحة</span></div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary js-focus" data-key="shifa" data-i18n="viewOnMap">عرض على الخريطة</button>
+                        <a href="doctors.html" class="btn btn-outline" data-i18n="browseDoctors">تصفح الأطباء</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card hospital-card" data-key="european" data-type="special">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=600&q=80" alt="European"><span class="badge-type" data-i18n="hospTypeSpec">مستشفى تخصصي</span></div>
+                <div class="card-body">
+                    <h3 data-ar="المستشفى الأوروبي" data-en="European Gaza Hospital">المستشفى الأوروبي</h3>
+                    <div class="meta-list">
+                        <div><i class="fas fa-map-marker-alt"></i><span data-ar="خان يونس - الفخاري" data-en="Khan Younis - Fukhari">خان يونس - الفخاري</span></div>
+                        <div><i class="fas fa-phone"></i><span dir="ltr">08-278-0002</span></div>
+                    </div>
+                    <div class="tags"><span class="tag" data-ar="قلب" data-en="Cardiology">قلب</span><span class="tag" data-ar="أعصاب" data-en="Neurology">أعصاب</span></div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary js-focus" data-key="european" data-i18n="viewOnMap">عرض على الخريطة</button>
+                        <a href="doctors.html" class="btn btn-outline" data-i18n="browseDoctors">تصفح الأطباء</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card hospital-card" data-key="nasser" data-type="general">
+                <div class="card-img"><img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80" alt="Nasser"><span class="badge-type" data-i18n="hospTypeGeneral">مستشفى عام</span></div>
+                <div class="card-body">
+                    <h3 data-ar="مستشفى ناصر" data-en="Nasser Hospital">مستشفى ناصر</h3>
+                    <div class="meta-list">
+                        <div><i class="fas fa-map-marker-alt"></i><span data-ar="خان يونس - حي الأمل" data-en="Khan Younis - Al-Amal">خان يونس - حي الأمل</span></div>
+                        <div><i class="fas fa-phone"></i><span dir="ltr">08-256-0003</span></div>
+                    </div>
+                    <div class="tags"><span class="tag" data-ar="أطفال" data-en="Pediatrics">أطفال</span><span class="tag" data-ar="طوارئ" data-en="Emergency">طوارئ</span></div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary js-focus" data-key="nasser" data-i18n="viewOnMap">عرض على الخريطة</button>
+                        <a href="doctors.html" class="btn btn-outline" data-i18n="browseDoctors">تصفح الأطباء</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footerCopy">© 2026 دليل أطباء غزة.</p>
+            <p class="demo-caption" data-i18n="demoNote"></p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+        function syncText(lang) {
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                el.textContent = lang === 'en' ? el.dataset.en : el.dataset.ar;
+            });
+        }
+        window.addEventListener('languageChanged', e => syncText(e.detail.lang));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const map = L.map('hospitals-map').setView([31.46, 34.39], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+            const coords = {
+                shifa: { pos: [31.5236, 34.4428], ar: 'مستشفى الشفاء', en: 'Al-Shifa Hospital' },
+                european: { pos: [31.3033, 34.3193], ar: 'المستشفى الأوروبي', en: 'European Gaza Hospital' },
+                nasser: { pos: [31.3470, 34.2915], ar: 'مستشفى ناصر', en: 'Nasser Hospital' }
+            };
+            const markers = {};
+            Object.entries(coords).forEach(([k, h]) => {
+                markers[k] = L.marker(h.pos).addTo(map).bindPopup(`<b>${h[getCurrentLang()]}</b>`);
+            });
+            window.addEventListener('languageChanged', e => {
+                Object.entries(coords).forEach(([k, h]) => markers[k].setPopupContent(`<b>${h[e.detail.lang]}</b>`));
+            });
+            document.querySelectorAll('.js-focus').forEach(btn => btn.addEventListener('click', () => {
+                const k = btn.dataset.key;
+                document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => { map.setView(coords[k].pos, 14); markers[k].openPopup(); }, 300);
+            }));
+
+            let activeType = '';
+            const search = document.getElementById('hospSearch');
+            const filter = () => {
+                const q = search.value.trim().toLowerCase();
+                document.querySelectorAll('.hospital-card').forEach(c => {
+                    const ok = (!q || c.textContent.toLowerCase().includes(q)) && (!activeType || c.dataset.type === activeType);
+                    c.style.display = ok ? 'block' : 'none';
+                });
+            };
+            search.addEventListener('input', filter);
+            document.querySelectorAll('.filter-tag').forEach(t => t.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tag').forEach(x => x.classList.remove('active'));
+                t.classList.add('active'); activeType = t.dataset.type; filter();
+            }));
+            syncText(getCurrentLang());
+        });
+    </script>
+</body>
+</html>

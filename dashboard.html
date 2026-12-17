@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-head">
+                <span data-i18n="siteName">دليل أطباء غزة</span>
+                <button type="button" class="toggle-btn" id="closeSidebar" style="background:transparent;color:#fff;"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="active"><i class="fas fa-chart-pie"></i><span data-i18n="dashTitle">لوحة التحكم</span></a>
+                <a href="index.html"><i class="fas fa-home"></i><span data-i18n="backHome">العودة للرئيسية</span></a>
+                <a href="doctors.html"><i class="fas fa-user-md"></i><span data-i18n="navDoctors">الأطباء</span></a>
+                <a href="hospitals.html"><i class="fas fa-hospital"></i><span data-i18n="navHospitals">المستشفيات</span></a>
+            </nav>
+        </aside>
+
+        <main class="dash-main">
+            <div class="dash-topbar">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <button type="button" class="toggle-btn" id="openSidebar"><i class="fas fa-bars"></i></button>
+                    <h1 style="font-size:1.3rem;" data-i18n="dashTitle">لوحة التحكم</h1>
+                </div>
+                <button type="button" class="lang-btn" id="langToggle" style="background:var(--primary); border-color:var(--primary);">EN</button>
+            </div>
+
+            <div class="dash-content">
+                <h2 style="margin-bottom:12px;" data-i18n="dashOverview">نظرة عامة</h2>
+                <div class="demo-note-bar" data-i18n="dashBanner"></div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon" style="background:var(--primary);"><i class="fas fa-user-md"></i></div><div><h3>248</h3><span data-i18n="statDoctors">عدد الأطباء</span></div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:var(--secondary);"><i class="fas fa-hospital"></i></div><div><h3>24</h3><span data-i18n="statHospitals">المستشفيات والعيادات</span></div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:var(--accent);"><i class="fas fa-calendar-check"></i></div><div><h3>156</h3><span data-i18n="statAppointments">موعد هذا الأسبوع</span></div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:var(--success);"><i class="fas fa-star"></i></div><div><h3>4.8</h3><span data-i18n="statRating">متوسط التقييمات (من 5)</span></div></div>
+                </div>
+
+                <div class="card" style="padding:18px; margin-bottom:20px;">
+                    <h3 style="margin-bottom:12px;" data-i18n="chartTitle">نشاط المواعيد</h3>
+                    <div class="mini-chart">
+                        <div class="bar-item"><span>95</span><div class="bar-fill" style="height:48%;"></div><span>Jun</span></div>
+                        <div class="bar-item"><span>120</span><div class="bar-fill" style="height:60%;"></div><span>Jul</span></div>
+                        <div class="bar-item"><span>145</span><div class="bar-fill" style="height:74%;"></div><span>Aug</span></div>
+                        <div class="bar-item"><span>132</span><div class="bar-fill" style="height:66%;"></div><span>Sep</span></div>
+                        <div class="bar-item"><span>170</span><div class="bar-fill" style="height:86%;"></div><span>Oct</span></div>
+                        <div class="bar-item"><span>156</span><div class="bar-fill" style="height:78%;"></div><span>Nov</span></div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:18px;">
+                    <h3 style="margin-bottom:12px;" data-i18n="recentDoctors">أحدث الأطباء المضافين</h3>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th data-i18n="colName">الاسم</th><th data-i18n="colSpec">التخصص</th><th data-i18n="colHosp">المستشفى</th><th data-i18n="colStatus">الحالة</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-ar="د. أحمد محمد" data-en="Dr. Ahmed Mohammed"></td><td data-ar="أمراض القلب" data-en="Cardiology"></td><td data-ar="مستشفى الشفاء" data-en="Al-Shifa Hospital"></td><td><span class="status-badge status-active" data-i18n="statusActive"></span></td></tr>
+                                <tr><td data-ar="د. فاطمة العلامي" data-en="Dr. Fatima Al-Alami"></td><td data-ar="طب الأطفال" data-en="Pediatrics"></td><td data-ar="مستشفى ناصر" data-en="Nasser Hospital"></td><td><span class="status-badge status-active" data-i18n="statusActive"></span></td></tr>
+                                <tr><td data-ar="د. يوسف حسن" data-en="Dr. Youssef Hassan"></td><td data-ar="طب الأعصاب" data-en="Neurology"></td><td data-ar="المستشفى الأوروبي" data-en="European Gaza Hospital"></td><td><span class="status-badge status-pending" data-i18n="statusPending"></span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script>
+        function syncText(lang) {
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                el.textContent = lang === 'en' ? el.dataset.en : el.dataset.ar;
+            });
+        }
+        window.addEventListener('languageChanged', e => syncText(e.detail.lang));
+        document.addEventListener('DOMContentLoaded', () => {
+            const sb = document.getElementById('sidebar');
+            document.getElementById('openSidebar').addEventListener('click', () => sb.classList.add('open'));
+            document.getElementById('closeSidebar').addEventListener('click', () => sb.classList.remove('open'));
+            syncText(getCurrentLang());
+        });
+    </script>
+</body>
+</html>

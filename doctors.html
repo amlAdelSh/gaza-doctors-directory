@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأطباء | Doctors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i class="fas fa-stethoscope"></i><h1 data-i18n="siteName">دليل أطباء غزة</h1></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+                    <li><a href="doctors.html" class="active" data-i18n="navDoctors">الأطباء</a></li>
+                    <li><a href="index.html#categories" data-i18n="navSpecialties">التخصصات</a></li>
+                    <li><a href="hospitals.html" data-i18n="navHospitals">المستشفيات</a></li>
+                    <li><a href="dashboard.html" data-i18n="navDashboard">لوحة التحكم</a></li>
+                    <li><button type="button" class="lang-btn" id="langToggle">EN</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-i18n="docPageTitle">دليل الأطباء</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+                <li>/</li>
+                <li data-i18n="navDoctors">الأطباء</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="search-bar-card">
+            <input type="text" id="mainSearch" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن طبيب...">
+            <button type="button" class="btn btn-outline" id="favOnlyBtn"><i class="far fa-heart"></i> <span data-i18n="favOnly">المفضلة فقط</span></button>
+            <button type="button" class="btn btn-outline" id="resetBtn" data-i18n="resetBtn">إعادة الضبط</button>
+        </div>
+
+        <div class="layout-sidebar">
+            <aside class="filters-sidebar">
+                <div class="filter-card">
+                    <h3 style="margin-bottom:12px;" data-i18n="filterTitle">تصفية النتائج</h3>
+                    <div class="filter-group">
+                        <label data-i18n="filterSpecialty">التخصص</label>
+                        <select id="specFilter">
+                            <option value="" data-i18n="allOption">الكل</option>
+                            <option value="cardio" data-i18n="catCardio">أمراض القلب</option>
+                            <option value="pediatrics" data-i18n="catPed">طب الأطفال</option>
+                            <option value="neurology" data-i18n="catNeuro">طب الأعصاب</option>
+                            <option value="orthopedics" data-i18n="catOrtho">طب العظام</option>
+                            <option value="dentistry" data-i18n="catDent">طب الأسنان</option>
+                            <option value="ophthalmology" data-i18n="catEye">طب العيون</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-i18n="filterCity">المدينة / المنطقة</label>
+                        <select id="cityFilter">
+                            <option value="" data-i18n="allOption">الكل</option>
+                            <option value="gaza">Gaza / غزة</option>
+                            <option value="khan">Khan Younis / خان يونس</option>
+                            <option value="deir">Deir al-Balah / دير البلح</option>
+                            <option value="rafah">Rafah / رفح</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <main style="flex:1; min-width:0;">
+                <div class="listing-top">
+                    <strong id="resultsCount"></strong>
+                    <select id="sortSelect" style="padding:7px 10px; border:1px solid #ddd; border-radius:6px; background:#fff;">
+                        <option value="rating" data-i18n="sortRating">الأعلى تقييماً</option>
+                        <option value="name" data-i18n="sortName">الترتيب الأبجدي</option>
+                        <option value="reviews" data-i18n="sortReviews">الأكثر تقييماً</option>
+                    </select>
+                </div>
+                <div id="doctorsContainer"></div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footerCopy">© 2026 دليل أطباء غزة.</p>
+            <p class="demo-caption" data-i18n="demoNote"></p>
+        </div>
+    </footer>
+    <div class="toast" id="toast"></div>
+
+    <script src="i18n.js"></script>
+    <script>
+        const doctorsData = [
+            { id: 1, key: 'cardio', cityKey: 'gaza', ar: { name: 'د. أحمد محمد', role: 'أخصائي أمراض القلب', hosp: 'مستشفى الشفاء', addr: 'غزة - الرمال' }, en: { name: 'Dr. Ahmed Mohammed', role: 'Cardiology Specialist', hosp: 'Al-Shifa Hospital', addr: 'Gaza - Al-Rimal' }, phone: '08-264-0001', rating: 4.7, reviews: 42 },
+            { id: 2, key: 'pediatrics', cityKey: 'khan', ar: { name: 'د. فاطمة العلامي', role: 'أخصائية أطفال', hosp: 'مستشفى ناصر', addr: 'خان يونس - حي الأمل' }, en: { name: 'Dr. Fatima Al-Alami', role: 'Pediatrics Specialist', hosp: 'Nasser Hospital', addr: 'Khan Younis - Al-Amal' }, phone: '08-256-0002', rating: 5.0, reviews: 38 },
+            { id: 3, key: 'neurology', cityKey: 'khan', ar: { name: 'د. يوسف حسن', role: 'أخصائي أعصاب', hosp: 'المستشفى الأوروبي', addr: 'خان يونس - الفخاري' }, en: { name: 'Dr. Youssef Hassan', role: 'Neurology Specialist', hosp: 'European Gaza Hospital', addr: 'Khan Younis - Fukhari' }, phone: '08-205-0003', rating: 4.6, reviews: 27 },
+            { id: 4, key: 'ophthalmology', cityKey: 'gaza', ar: { name: 'د. سارة الخطيب', role: 'أخصائية طب العيون', hosp: 'مستشفى العيون', addr: 'غزة - النصر' }, en: { name: 'Dr. Sara Al-Khatib', role: 'Ophthalmology Specialist', hosp: 'Eye Hospital', addr: 'Gaza - Al-Nasser' }, phone: '08-282-0004', rating: 4.9, reviews: 51 },
+            { id: 5, key: 'orthopedics', cityKey: 'deir', ar: { name: 'د. خالد أبو عودة', role: 'أخصائي عظام ومفاصل', hosp: 'مستشفى شهداء الأقصى', addr: 'دير البلح' }, en: { name: 'Dr. Khaled Abu Odeh', role: 'Orthopedics Specialist', hosp: 'Al-Aqsa Martyrs Hospital', addr: 'Deir al-Balah' }, phone: '08-253-0005', rating: 4.5, reviews: 29 },
+            { id: 6, key: 'dentistry', cityKey: 'rafah', ar: { name: 'د. ريم المصري', role: 'طبيبة أسنان', hosp: 'عيادة الأمل', addr: 'رفح - وسط البلد' }, en: { name: 'Dr. Reem Al-Masri', role: 'Dentist', hosp: 'Al-Amal Clinic', addr: 'Rafah - Downtown' }, phone: '08-213-0006', rating: 4.8, reviews: 33 }
+        ];
+
+        let favs = JSON.parse(localStorage.getItem('gdd_favs') || '[]');
+        let favOnly = false;
+        let toastTimer;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        function render() {
+            const lang = getCurrentLang();
+            const dict = translations[lang];
+            const q = document.getElementById('mainSearch').value.trim().toLowerCase();
+            const spec = document.getElementById('specFilter').value;
+            const city = document.getElementById('cityFilter').value;
+            const sort = document.getElementById('sortSelect').value;
+
+            let list = doctorsData.filter(d => {
+                const text = (d.ar.name + d.en.name + d.ar.role + d.en.role + d.ar.hosp + d.en.hosp + d.ar.addr + d.en.addr).toLowerCase();
+                return (!q || text.includes(q)) && (!spec || d.key === spec) && (!city || d.cityKey === city) && (!favOnly || favs.includes(d.id));
+            });
+
+            if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+            else if (sort === 'reviews') list.sort((a, b) => b.reviews - a.reviews);
+            else list.sort((a, b) => a[lang].name.localeCompare(b[lang].name, lang));
+
+            document.getElementById('resultsCount').textContent = lang === 'ar'
+                ? `عرض ${list.length} من ${doctorsData.length} طبيب`
+                : `Showing ${list.length} of ${doctorsData.length} doctors`;
+
+            const container = document.getElementById('doctorsContainer');
+            if (!list.length) {
+                container.innerHTML = `<div class="no-results">${dict.noResults}</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(d => {
+                const info = d[lang];
+                const isFav = favs.includes(d.id);
+                return `
+                    <article class="card doctor-row-card">
+                        <div class="card-img"><img src="https://placehold.co/320x320/2a6b8f/FFFFFF?text=${encodeURIComponent(d.en.name)}" alt="${info.name}"></div>
+                        <div class="card-body" style="flex:1;">
+                            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                                <div><h3>${info.name}</h3><span class="specialty">${info.role}</span></div>
+                                <strong style="color:var(--accent);"><i class="fas fa-star"></i> ${d.rating.toFixed(1)} (${d.reviews})</strong>
+                            </div>
+                            <div class="meta-list">
+                                <div><i class="fas fa-hospital"></i> ${info.hosp}</div>
+                                <div><i class="fas fa-map-marker-alt"></i> ${info.addr}</div>
+                                <div><i class="fas fa-phone"></i> <span dir="ltr">${d.phone}</span></div>
+                            </div>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-primary js-book" data-name="${info.name}">${dict.bookBtn}</button>
+                                <button type="button" class="btn btn-outline btn-fav ${isFav ? 'active' : ''}" data-id="${d.id}">
+                                    <i class="${isFav ? 'fas' : 'far'} fa-heart"></i> ${isFav ? dict.savedBtn : dict.saveBtn}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('doctorsContainer').addEventListener('click', e => {
+                const fav = e.target.closest('.btn-fav');
+                if (fav) {
+                    const id = Number(fav.dataset.id);
+                    favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+                    localStorage.setItem('gdd_favs', JSON.stringify(favs));
+                    render();
+                }
+                const book = e.target.closest('.js-book');
+                if (book) {
+                    const lang = getCurrentLang();
+                    showToast(lang === 'ar'
+                        ? `ميزة حجز الموعد مع ${book.dataset.name} تتطلب Backend API (قيد التطوير).`
+                        : `Booking with ${book.dataset.name} requires a Backend API (coming soon).`);
+                }
+            });
+            ['mainSearch', 'specFilter', 'cityFilter', 'sortSelect'].forEach(id => {
+                document.getElementById(id).addEventListener('input', render);
+                document.getElementById(id).addEventListener('change', render);
+            });
+            document.getElementById('favOnlyBtn').addEventListener('click', () => {
+                favOnly = !favOnly;
+                document.getElementById('favOnlyBtn').classList.toggle('active', favOnly);
+                render();
+            });
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                document.getElementById('mainSearch').value = '';
+                document.getElementById('specFilter').value = '';
+                document.getElementById('cityFilter').value = '';
+                document.getElementById('sortSelect').value = 'rating';
+                favOnly = false;
+                document.getElementById('favOnlyBtn').classList.remove('active');
+                render();
+            });
+            window.addEventListener('languageChanged', render);
+            render();
+        });
+    </script>
+</body>
+</html>
